@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 地图文件路径 -->
+    <arg name="map_file" default="$(find my_slam_gmapping)/maps/my_map.yaml"/>
+    
+    <!-- 启动地图服务器 -->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)" output="screen">
+        <param name="frame_id" value="map"/>
+    </node>
+</launch>

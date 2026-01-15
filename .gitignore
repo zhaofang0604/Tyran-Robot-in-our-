@@ -1,0 +1,17 @@
+# ROS 构建文件
+build/
+devel/
+install/
+.catkin_workspace
+*.pyc
+__pycache__/
+
+# IDE 配置文件
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 其他
+*.log

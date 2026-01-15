@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- RealSense D435i相机参数 -->
+    <arg name="camera_name" default="camera" />
+    <arg name="enable_depth" default="true" />
+    <arg name="enable_color" default="true" />
+    <arg name="color_width" default="640" />
+    <arg name="color_height" default="480" />
+    <arg name="color_fps" default="30" />
+    <arg name="align_depth" default="true" />
+    
+    <!-- YOLOv8检测参数 -->
+    <arg name="model_path" default="yolov8n.pt" />
+    <arg name="confidence_threshold" default="0.5" />
+    <arg name="device" default="cpu" />
+    
+    <!-- 启动RealSense D435i相机 -->
+    <include file="$(find realsense2_camera)/launch/rs_camera.launch">
+        <arg name="camera" value="$(arg camera_name)" />
+        <arg name="enable_depth" value="$(arg enable_depth)" />
+        <arg name="enable_color" value="$(arg enable_color)" />
+        <arg name="color_width" value="$(arg color_width)" />
+        <arg name="color_height" value="$(arg color_height)" />
+        <arg name="color_fps" value="$(arg color_fps)" />
+        <arg name="align_depth" value="$(arg align_depth)" />
+    </include>
+    
+    <!-- 启动YOLOv8检测节点 -->
+    <include file="$(find yolov8_detection)/launch/yolov8_detection.launch">
+        <arg name="model_path" value="$(arg model_path)" />
+        <arg name="confidence_threshold" value="$(arg confidence_threshold)" />
+        <arg name="device" value="$(arg device)" />
+        <arg name="image_topic" value="/$(arg camera_name)/color/image_raw" />
+        <arg name="result_image_topic" value="/yolov8/detection_image" />
+    </include>
+    
+    <!-- 启动RViz -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find yolov8_detection)/rviz/yolov8_detection.rviz" required="false" />
+</launch>

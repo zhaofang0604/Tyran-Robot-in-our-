@@ -1,0 +1,11 @@
+<launch>
+    <arg name="robot_model"/>
+            <!-- 1. 将 xacro 文件加载到参数服务器 -->
+    <param name="robot_description" command="$(find xacro)/xacro $(find robot_model)/xacro/robot_model.xacro"/>
+            <!-- 2. 关节状态节点发布 -->
+    <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"/>
+            <!-- 3. 机器人状态节点发布 -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+            <!-- 4. 启动 rviz  -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find robot_model)/config/rviz01.rviz"/>
+</launch>

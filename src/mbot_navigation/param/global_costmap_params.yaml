@@ -1,0 +1,16 @@
+global_costmap:
+  global_frame: map                # 全局代价地图坐标系
+  robot_base_frame: base_footprint # 机器人坐标系
+  
+  update_frequency: 5.0       # 代价地图更新频率(Hz)
+  publish_frequency: 2.0      # 代价地图发布频率(Hz)
+  transform_tolerance: 0.5    # 坐标变换超时时间(秒)
+  
+  static_map: true            # 使用静态地图
+  rolling_window: false       # 不使用滚动窗口
+  
+  # 地图层配置
+  plugins:
+    - {name: static_layer,    type: "costmap_2d::StaticLayer"}
+    - {name: obstacle_layer,  type: "costmap_2d::VoxelLayer"}
+    - {name: inflation_layer, type: "costmap_2d::InflationLayer"}

@@ -1,0 +1,12 @@
+<launch>
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen" clear_params="true">          
+          <!-- <param name="base_global_planner" value="RRTstar_planner/RRTstarPlannerROS"/> -->
+          <!-- <param name="base_global_planner" value="Astar_planner/AstarPlannerROS"/> -->
+          <param name="base_global_planner" value="hybrid_astar_planner/HybridAStarPlanner"/>
+        <rosparam file="$(find robot_model)/param/costmap_common_params.yaml" command="load" ns="global_costmap" />
+        <rosparam file="$(find robot_model)/param/costmap_common_params.yaml" command="load" ns="local_costmap" />
+        <rosparam file="$(find robot_model)/param/local_costmap_params.yaml" command="load" />
+        <rosparam file="$(find robot_model)/param/global_costmap_params.yaml" command="load" />
+        <rosparam file="$(find robot_model)/param/base_local_planner_params.yaml" command="load" />
+    </node>    
+</launch>

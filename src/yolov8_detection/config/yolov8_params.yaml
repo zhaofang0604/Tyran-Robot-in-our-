@@ -1,0 +1,22 @@
+# YOLOv8检测器配置参数
+
+# 模型路径 (可以是yolov8n.pt, yolov8s.pt, yolov8m.pt, yolov8l.pt, yolov8x.pt)
+model_path: "yolov8n.pt"
+
+# 置信度阈值 (0.0 - 1.0)
+confidence_threshold: 0.5
+
+# NMS IoU阈值
+iou_threshold: 0.45
+
+# 设备选择 (cpu 或 cuda)
+device: "cpu"
+
+# 输入图像话题
+image_topic: "/camera/color/image_raw"
+
+# 检测结果话题
+detection_topic: "/yolov8/detections"
+
+# 结果图像话题
+result_image_topic: "/yolov8/detection_image"

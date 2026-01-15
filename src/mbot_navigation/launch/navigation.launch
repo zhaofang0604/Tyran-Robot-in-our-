@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 地图文件参数 -->
+    <arg name="map_file" default="$(find my_slam_gmapping)/maps/my_map.yaml"/>
+    
+    <!-- 是否启动rviz -->
+    <arg name="open_rviz" default="true"/>
+    
+    <!-- 加载地图服务器 -->
+    <include file="$(find mbot_navigation)/launch/map_server.launch">
+        <arg name="map_file" value="$(arg map_file)"/>
+    </include>
+    
+    <!-- 启动AMCL定位 -->
+    <include file="$(find mbot_navigation)/launch/amcl.launch"/>
+    
+    <!-- 启动move_base导航 -->
+    <include file="$(find mbot_navigation)/launch/move_base.launch"/>
+    
+    <!-- 启动rviz可视化 -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mbot_navigation)/rviz/navigation.rviz" if="$(arg open_rviz)"/>
+</launch>

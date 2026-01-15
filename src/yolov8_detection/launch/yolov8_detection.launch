@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- YOLOv8检测参数 -->
+    <arg name="model_path" default="yolov8n.pt" />
+    <arg name="confidence_threshold" default="0.5" />
+    <arg name="iou_threshold" default="0.45" />
+    <arg name="device" default="cpu" />
+    <arg name="image_topic" default="/camera/color/image_raw" />
+    <arg name="detection_topic" default="/yolov8/detections" />
+    <arg name="result_image_topic" default="/yolov8/detection_image" />
+    
+    <!-- 启动YOLOv8检测节点 -->
+    <node name="yolov8_detector" pkg="yolov8_detection" type="yolov8_detector.py" output="screen">
+        <param name="model_path" value="$(arg model_path)" />
+        <param name="confidence_threshold" value="$(arg confidence_threshold)" />
+        <param name="iou_threshold" value="$(arg iou_threshold)" />
+        <param name="device" value="$(arg device)" />
+        <param name="image_topic" value="$(arg image_topic)" />
+        <param name="detection_topic" value="$(arg detection_topic)" />
+        <param name="result_image_topic" value="$(arg result_image_topic)" />
+    </node>
+</launch>

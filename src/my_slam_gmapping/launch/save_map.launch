@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 保存地图的参数 -->
+    <arg name="map_name" default="my_map_long"/>
+    <arg name="map_path" default="$(find my_slam_gmapping)/maps"/>
+    
+    <!-- 保存地图节点 -->
+    <node pkg="map_server" type="map_saver" name="map_saver" args="-f $(arg map_path)/$(arg map_name)" output="screen">
+    </node>
+</launch>
