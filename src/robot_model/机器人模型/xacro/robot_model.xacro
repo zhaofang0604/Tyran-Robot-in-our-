@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<robot  name="robot_model" xmlns:xacro="http://wiki.ros.org/xacro" >
+    <xacro:include filename="$(find robot_model)/urdf/robot_model.urdf" />
+    <xacro:include filename="$(find robot_model)/xacro/move.xacro" />   
+    <!-- <xacro:include filename="$(find robot_model)/xacro/robot_model.urdf.xacro" /> -->
+    <xacro:include filename="$(find robot_model)/xacro/mul.xacro" />
+    <xacro:include filename="$(find robot_model)/xacro/laser.xacro" />
+</robot>

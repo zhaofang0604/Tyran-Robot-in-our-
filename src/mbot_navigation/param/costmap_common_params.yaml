@@ -1,0 +1,39 @@
+# 机器人几何参数
+robot_radius: 0.44  # 机器人半径(圆形机器人)
+
+# 如果是矩形机器人,可以使用footprint代替robot_radius
+# footprint: [[-0.3, -0.3], [-0.3, 0.3], [0.3, 0.3], [0.3, -0.3]]
+
+# 坐标变换容差
+transform_tolerance: 2.0
+
+# 是否发送完整代价地图
+always_send_full_costmap: false
+
+# 障碍物层配置
+obstacle_layer:
+  enabled: true
+  obstacle_range: 3.0      # 障碍物探测范围(米)
+  raytrace_range: 3.5      # 障碍物清除范围(米)
+  track_unknown_space: true
+  combination_method: 1
+  
+  # 传感器源配置
+  observation_sources: scan
+  scan: 
+    sensor_frame: laser_link
+    data_type: LaserScan
+    topic: scan
+    marking: true
+    clearing: true
+
+# 静态地图层配置
+static_layer:
+  enabled: true
+  map_topic: "map"
+
+# 膨胀层配置
+inflation_layer:
+  enabled: true
+  inflation_radius: 0.1       # 膨胀半径
+  cost_scaling_factor: 10.0   # 代价衰减因子

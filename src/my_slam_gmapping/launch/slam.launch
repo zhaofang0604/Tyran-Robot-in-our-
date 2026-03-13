@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- SLAM算法选择: gmapping 或 cartographer -->
+    <arg name="slam_method" default="gmapping"/>
+    <arg name="use_sim_time" default="false"/>
+    
+    <!-- 启动Gmapping -->
+    <include file="$(find my_slam_gmapping)/launch/gmapping_slam.launch" if="$(eval slam_method == 'gmapping')">
+        <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    </include>
+    
+    <!-- 启动Cartographer -->
+    <include file="$(find my_slam_gmapping)/launch/cartographer_slam.launch" if="$(eval slam_method == 'cartographer')">
+        <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    </include>
+</launch>

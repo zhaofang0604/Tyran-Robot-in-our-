@@ -1,0 +1,11 @@
+<launch>
+    <arg name="robot_model"/> 
+            <!-- 3.关节状态发布 -->
+    <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher"/>
+            <!-- 4. 机器人状态节点发布 -->
+    <node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher"/>
+            <!-- 2. 关节运动控制节点 -->
+    <node name="joint_state_publisher_gui" pkg="joint_state_publisher_gui" type="joint_state_publisher_gui"/>
+            <!-- 5. 启动 rviz  -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find robot_model)/config/rviz01.rviz"/>
+</launch>

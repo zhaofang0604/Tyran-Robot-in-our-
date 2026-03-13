@@ -1,0 +1,9 @@
+<robot name="robot_model" xmlns:xacro="http://wiki.ros.org/xacro">
+    <!-- reference=“支撑轮所在的link”；其中mu1,mu2代表摩擦力，kp,kd代表刚性系数 -->
+    <gazebo reference="base_link">
+    <mu1 value="0.0"/>
+    <mu2 value="0.0"/>
+    <kp value="1000000.0" />
+    <kd value="10.0" />
+  </gazebo>
+</robot>

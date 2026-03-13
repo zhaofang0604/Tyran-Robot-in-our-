@@ -1,0 +1,96 @@
+# Move Base 通用参数
+controller_frequency: 10.0        # 控制器频率(Hz)
+planner_frequency: 1.0            # 规划器频率(Hz)
+controller_patience: 5.0          # 控制器超时时间
+planner_patience: 5.0             # 规划器超时时间
+
+max_planning_retries: 3           # 最大规划重试次数
+oscillation_timeout: 10.0         # 震荡超时时间
+oscillation_distance: 0.5         # 震荡距离
+
+# 恢复行为
+recovery_behavior_enabled: true
+clearing_rotation_allowed: true
+
+# GlobalPlanner 全局规划器参数
+GlobalPlanner:
+  allow_unknown: false            # 是否允许在未知区域规划
+  default_tolerance: 0.0          # 默认目标点容差(米)
+  visualize_potential: false      # 是否可视化势场
+  use_dijkstra: false             # false使用A*算法, true使用Dijkstra算法
+  use_quadratic: true             # 是否使用二次逼近
+  use_grid_path: false            # 是否使用网格路径
+  old_navfn_behavior: false       # 是否使用旧的navfn行为
+  lethal_cost: 253                # 致命代价值
+  neutral_cost: 66                # 中性代价值
+  cost_factor: 0.55               # 代价因子
+  publish_potential: true         # 是否发布势场用于可视化
+
+# DWA Planner 参数
+DWAPlannerROS:
+  # 机器人配置
+  max_vel_x: 0.5                  # 最大线速度(m/s)
+  min_vel_x: 0.1                  # 最小线速度(m/s)
+  max_vel_y: 0.0                  # Y方向最大速度(差分机器人为0)
+  min_vel_y: 0.0                  # Y方向最小速度
+  
+  max_vel_trans: 0.5              # 最大平移速度
+  min_vel_trans: 0.1              # 最小平移速度
+  
+  max_vel_theta: 1.0              # 最大角速度(rad/s)
+  min_vel_theta: 0.4              # 最小角速度
+  
+  # 加速度限制
+  acc_lim_x: 2.5                  # X方向加速度限制
+  acc_lim_y: 0.0                  # Y方向加速度限制
+  acc_lim_theta: 3.2              # 角加速度限制
+  
+  # 目标容差
+  xy_goal_tolerance: 0.15         # 位置目标容差(米)
+  yaw_goal_tolerance: 0.2         # 角度目标容差(弧度)
+  latch_xy_goal_tolerance: false
+  
+  # 前向仿真
+  sim_time: 1.7                   # 前向仿真时间(秒)
+  sim_granularity: 0.025          # 仿真粒度
+  vx_samples: 20                  # X方向速度采样数
+  vy_samples: 0                   # Y方向速度采样数
+  vtheta_samples: 40              # 角速度采样数
+  
+  # 轨迹评分参数
+  path_distance_bias: 32.0        # 路径距离权重
+  goal_distance_bias: 24.0        # 目标距离权重
+  occdist_scale: 0.01             # 障碍物距离权重
+  forward_point_distance: 0.325   # 前向点距离
+  stop_time_buffer: 0.2           # 停止时间缓冲
+  scaling_speed: 0.25             # 缩放速度
+  max_scaling_factor: 0.2         # 最大缩放因子
+  
+  # 其他参数
+  holonomic_robot: false          # 是否为全向机器人
+  oscillation_reset_dist: 0.05    # 震荡重置距离
+  publish_traj_pc: true           # 发布轨迹点云
+  publish_cost_grid_pc: true      # 发布代价地图点云
+  global_frame_id: odom           # 全局坐标系
+
+# Trajectory Planner 参数 (备选)
+TrajectoryPlannerROS:
+  max_vel_x: 0.5
+  min_vel_x: 0.1
+  max_vel_theta: 1.0
+  min_vel_theta: -1.0
+  min_in_place_vel_theta: 0.4
+  
+  acc_lim_x: 2.5
+  acc_lim_y: 0.0
+  acc_lim_theta: 3.2
+  
+  xy_goal_tolerance: 0.15
+  yaw_goal_tolerance: 0.2
+  
+  holonomic_robot: false
+  
+  sim_time: 1.7
+  vx_samples: 20
+  vtheta_samples: 40
+  sim_granularity: 0.025

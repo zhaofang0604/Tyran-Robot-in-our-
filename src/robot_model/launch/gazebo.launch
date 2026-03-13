@@ -1,0 +1,25 @@
+<launch>
+  <!-- 1. 将 xacro 文件加载到参数服务器 -->
+    <param name="robot_description" command="$(find xacro)/xacro $(find robot_model)/xacro/robot_model.xacro"/>
+  <!-- 2. 启动 gazebo 仿真环境 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch" >
+  </include>
+    <!-- 3. 静态坐标变换 -->
+  <node
+    name="tf_footprint_base"
+    pkg="tf"
+    type="static_transform_publisher"
+    args="0 0 0 0 0 0 base_link base_footprint 40" />
+    <!-- 4. 在 gazebo 中添加机器人模型 -->
+  <node
+    name="spawn_model"
+    pkg="gazebo_ros"
+    type="spawn_model"
+    args="-file $(find robot_model)/urdf/robot_model.urdf -urdf -model robot_model1 "
+    output="screen" />
+  <node
+    name="fake_joint_calibration"
+    pkg="rostopic"
+    type="rostopic"
+    args="pub /calibrated std_msgs/Bool true" />
+</launch>

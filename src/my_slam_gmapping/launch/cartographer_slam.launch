@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- 参数配置 -->
+    <arg name="use_sim_time" default="false"/>
+    <arg name="use_rviz" default="true"/>
+    
+    <param name="use_sim_time" value="$(arg use_sim_time)"/>
+
+    <!-- 启动机器人底盘 -->
+     <!--    <node pkg="robot_bringup" type="robot_bringup" name="robot_bringup" output="screen" /> -->
+
+    <!-- 加载机器人模型参数 -->
+   <!--   <param name="robot_description" command="$(find xacro)/xacro $(find robot_model)/xacro/robot_model.xacro"/>-->
+    
+    <!-- 运行joint_state_publisher节点 -->
+   <!--  <node name="joint_state_publisher" pkg="joint_state_publisher" type="joint_state_publisher" />   -->
+    
+    <!-- 运行robot_state_publisher节点，发布tf -->
+    <!-- <node pkg="robot_state_publisher" type="robot_state_publisher" name="state_publisher">
+        <param name="publish_frequency" type="double" value="50.0" />
+    </node>-->
+
+    <!-- 运行激光雷达驱动 -->
+    <!--   <include file="$(find rplidar_ros)/launch/rplidar_a2m8.launch" /> -->
+
+    <!-- Cartographer SLAM节点 -->
+    <node name="cartographer_node" pkg="cartographer_ros"
+        type="cartographer_node" args="
+            -configuration_directory $(find my_slam_gmapping)/config
+            -configuration_basename cartographer_2d.lua"
+        output="screen">
+        <remap from="scan" to="scan" />
+        <remap from="odom" to="odom" />
+    </node>
+
+    <!-- Cartographer占用栅格地图节点 -->
+    <node name="cartographer_occupancy_grid_node" pkg="cartographer_ros"
+        type="cartographer_occupancy_grid_node" args="-resolution 0.05" 
+        output="screen"/>
+
+    <!-- 启动 RViz 可视化 -->
+    <node name="rviz" pkg="rviz" type="rviz" required="true"
+        args="-d $(find my_slam_gmapping)/config/cartographer.rviz" 
+        if="$(arg use_rviz)"/>
+</launch>

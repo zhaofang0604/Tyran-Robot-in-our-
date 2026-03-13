@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- ========================================= -->
+    <!-- 机器人导航启动文件 - 使用my_map地图          -->
+    <!-- ========================================= -->
+    
+    <!-- 参数配置 -->
+    <arg name="map_file" default="$(find my_slam_gmapping)/maps/my_map.yaml"/>
+    <arg name="open_rviz" default="true"/>
+    
+    <!-- 初始位姿参数 (可根据实际情况修改) -->
+    <arg name="initial_pose_x" default="0.0"/>
+    <arg name="initial_pose_y" default="0.0"/>
+    <arg name="initial_pose_a" default="0.0"/>
+    
+    <!-- ========================================= -->
+    <!-- 1. 加载地图服务器                           -->
+    <!-- ========================================= -->
+    <node name="map_server" pkg="map_server" type="map_server" args="$(arg map_file)" output="screen">
+        <param name="frame_id" value="map"/>
+    </node>
+    
+    <!-- ========================================= -->
+    <!-- 2. 启动AMCL自适应蒙特卡洛定位                -->
+    <!-- ========================================= -->
+    <node pkg="amcl" type="amcl" name="amcl" output="screen">
+        <!-- 整体滤波器参数 -->
+        <param name="min_particles" value="500"/>
+        <param name="max_particles" value="5000"/>
+        <param name="kld_err" value="0.05"/>
+        <param name="kld_z" value="0.99"/>
+        <param name="update_min_d" value="0.2"/>
+        <param name="update_min_a" value="0.5"/>
+        <param name="resample_interval" value="1"/>
+        <param name="transform_tolerance" value="0.5"/>
+        <param name="recovery_alpha_slow" value="0.0"/>
+        <param name="recovery_alpha_fast" value="0.0"/>
+        <param name="gui_publish_rate" value="10.0"/>
+        
+        <!-- 激光模型参数 -->
+        <param name="laser_model_type" value="likelihood_field"/>
+        <param name="laser_max_beams" value="60"/>
+        <param name="laser_z_hit" value="0.5"/>
+        <param name="laser_z_short" value="0.05"/>
+        <param name="laser_z_max" value="0.05"/>
+        <param name="laser_z_rand" value="0.5"/>
+        <param name="laser_sigma_hit" value="0.2"/>
+        <param name="laser_lambda_short" value="0.1"/>
+        <param name="laser_likelihood_max_dist" value="2.0"/>
+        
+        <!-- 里程计模型参数 -->
+        <param name="odom_model_type" value="diff"/>
+        <param name="odom_alpha1" value="0.2"/>
+        <param name="odom_alpha2" value="0.2"/>
+        <param name="odom_alpha3" value="0.8"/>
+        <param name="odom_alpha4" value="0.2"/>
+        <param name="odom_alpha5" value="0.1"/>
+        
+        <!-- 坐标系参数 -->
+        <param name="odom_frame_id" value="odom"/>
+        <param name="base_frame_id" value="base_footprint"/>
+        <param name="global_frame_id" value="map"/>
+        
+        <!-- 初始位姿 -->
+        <param name="initial_pose_x" value="$(arg initial_pose_x)"/>
+        <param name="initial_pose_y" value="$(arg initial_pose_y)"/>
+        <param name="initial_pose_a" value="$(arg initial_pose_a)"/>
+    </node>
+    
+    <!-- ========================================= -->
+    <!-- 3. 启动move_base路径规划导航节点            -->
+    <!-- ========================================= -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+        <!-- 使用DWA局部规划器 -->
+        <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+        
+        <!-- 使用GlobalPlanner全局规划器 (支持A*和Dijkstra算法) -->
+        <param name="base_global_planner" value="global_planner/GlobalPlanner"/>
+        <!-- 如果需要使用NavfnROS,可以取消注释以下行 -->
+        <!-- <param name="base_global_planner" value="navfn/NavfnROS"/> -->
+        
+        <!-- 加载代价地图公共参数 -->
+        <rosparam file="$(find mbot_navigation)/param/costmap_common_params.yaml" command="load" ns="global_costmap"/>
+        <rosparam file="$(find mbot_navigation)/param/costmap_common_params.yaml" command="load" ns="local_costmap"/>
+        
+        <!-- 加载全局代价地图参数 -->
+        <rosparam file="$(find mbot_navigation)/param/global_costmap_params.yaml" command="load"/>
+        
+        <!-- 加载局部代价地图参数 -->
+        <rosparam file="$(find mbot_navigation)/param/local_costmap_params.yaml" command="load"/>
+        
+        <!-- 加载局部规划器参数 -->
+        <rosparam file="$(find mbot_navigation)/param/base_local_planner_params.yaml" command="load"/>
+    </node>
+    
+    <!-- ========================================= -->
+    <!-- 4. 启动rviz可视化                          -->
+    <!-- ========================================= -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find mbot_navigation)/rviz/navigation.rviz" if="$(arg open_rviz)"/>
+    
+</launch>

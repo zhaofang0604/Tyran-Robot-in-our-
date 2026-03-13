@@ -1,0 +1,10 @@
+<launch>
+    <!-- 添加地图服务 -->
+    <include file="$(find robot_model)/gmapping/nav04_map_server.launch" />
+    <!-- 启动 amcl -->
+    <include file="$(find robot_model)/gmapping/nav05_amcl.launch" />
+    <!-- 运行 move_base 节点 -->
+    <include file="$(find robot_model)/gmapping/nav06_move_base.launch" />
+    <!-- 启动 rviz -->
+    <node name="rviz" pkg="rviz" type="rviz" args="-d $(find robot_model)/config/rviz02_box.rviz" />
+</launch>

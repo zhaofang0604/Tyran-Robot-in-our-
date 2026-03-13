@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<launch>
+    <!-- Move Base 节点 -->
+    <node pkg="move_base" type="move_base" respawn="false" name="move_base" output="screen">
+        <!-- 使用DWA局部规划器 -->
+        <param name="base_local_planner" value="dwa_local_planner/DWAPlannerROS"/>
+        
+        <!-- 使用GlobalPlanner全局规划器 (支持A*和Dijkstra算法) -->
+        <param name="base_global_planner" value="global_planner/GlobalPlanner"/>
+        <!-- 如果需要使用NavfnROS,可以取消注释以下行 -->
+        <!-- <param name="base_global_planner" value="navfn/NavfnROS"/> -->
+        
+        <!-- 加载参数文件 -->
+        <rosparam file="$(find mbot_navigation)/param/costmap_common_params.yaml" command="load" ns="global_costmap"/>
+        <rosparam file="$(find mbot_navigation)/param/costmap_common_params.yaml" command="load" ns="local_costmap"/>
+        <rosparam file="$(find mbot_navigation)/param/local_costmap_params.yaml" command="load"/>
+        <rosparam file="$(find mbot_navigation)/param/global_costmap_params.yaml" command="load"/>
+        <rosparam file="$(find mbot_navigation)/param/base_local_planner_params.yaml" command="load"/>
+    </node>
+</launch>
